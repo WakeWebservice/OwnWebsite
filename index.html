@@ -8,134 +8,147 @@
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Lora:ital@0;1&display=swap" rel="stylesheet">    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+    
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+    <div id="tsparticles"></div>
 
     <header class="main-header">
         <div class="logo">Wake</div>
         <nav class="main-nav">
             <ul>
-                <li><a href="#about">Über Uns</a></li>
-                <li><a href="#services">Leistungen</a></li>
-                <li><a href="#portfolio">Portfolio</a></li>
-                <li><a href="#contact" class="nav-cta">Kontakt</a></li>
+                <li><a href="#contact" class="nav-cta">Projekt starten</a></li>
             </ul>
         </nav>
     </header>
 
-    <section class="hero">
-        <div class="hero-content">
-            <h1 class="hero-headline">Digitale Präsenz, die begeistert.</h1>
-            <p class="hero-subheadline">Wake kombiniert anspruchsvolles Design mit intelligenter Technologie, um unvergessliche Weberlebnisse zu schaffen.</p>
+    <section class="intro-hero">
+        <img src="bilder/logobw.png" alt="Logo von Wake" class="intro-logo">
+        <p class="intro-subheadline">Wir wecken das digitale Potenzial Ihrer Marke durch preisgekröntes Webdesign und zuverlässiges Management.</p>
+        <div class="intro-buttons">
             <a href="#contact" class="cta-button">Projekt starten</a>
+            <a href="#prozess-start" class="secondary-button">Unseren Prozess entdecken ↓</a>
         </div>
     </section>
+    
+    <main class="scrolly-container">
 
-    <section id="services" class="services-preview">
-        <div class="container">
-            <div class="service-item">
-                <div class="service-icon">[Icon]</div>
-                <h3>Webdesign & UX/UI</h3>
-                <p>Ästhetische und intuitive Designs, die Ihre Nutzer fesseln und führen.</p>
-            </div>
-            <div class="service-item">
-                <div class="service-icon">[Icon]</div>
-                <h3>Web-Management</h3>
-                <p>Zuverlässige Wartung und Pflege, damit Ihre Website stets performant und sicher bleibt.</p>
-            </div>
-            <div class="service-item">
-                <div class="service-icon">[Icon]</div>
-                <h3>E-Commerce</h3>
-                <p>Leistungsstarke Online-Shops, die Ihre Produkte ins beste Licht rücken und Verkäufe fördern.</p>
-            </div>
+        <div class="scrolly-text">
+            
+            <div id="prozess-start"></div>
+
+            <section class="step" data-phase="strategie">
+                <h2>💡 Strategie</h2>
+                <p>Jedes erfolgreiche Projekt beginnt mit einem wasserdichten Plan. Wir analysieren Ihre Ziele, Zielgruppen und den Markt, um eine digitale Roadmap zu erstellen, die nicht nur beeindruckt, sondern auch funktioniert.</p>
+            </section>
+
+            <section class="step" data-phase="design">
+                <h2>🎨 Design</h2>
+                <p>Hier wird die Strategie sichtbar. Wir gestalten intuitive und ästhetische Benutzeroberflächen (UI/UX), die Ihre Marke perfekt widerspiegeln und Ihre Nutzer fesseln. Von Wireframes bis zum finalen, pixelgenauen Layout.</p>
+            </section>
+
+            <section class="step" data-phase="code">
+                <h2>💻 Code</h2>
+                <p>Unter jedem großartigen Design steckt saubere, performante Technologie. Wir schreiben modernen, skalierbaren Code, der sicherstellt, dass Ihre Webseite auf allen Geräten schnell, zuverlässig und fehlerfrei läuft.</p>
+            </section>
+
+            <section class="step" data-phase="management">
+                <h2>🚀 Management</h2>
+                <p>Eine Webseite ist ein lebendiges Projekt. Wir bleiben an Ihrer Seite und kümmern uns um Wartung, Sicherheit und die kontinuierliche Optimierung, damit Sie sich auf Ihr Kerngeschäft konzentrieren können.</p>
+            </section>
+
         </div>
-    </section>
 
-    <section id="portfolio" class="portfolio-preview">
-        <div class="container">
-            <h2>Ausgewählte Arbeiten</h2>
-            <div class="portfolio-grid">
-                <div class="portfolio-item">
-                    <img src="https://via.placeholder.com/600x400" alt="Projekt 1">
-                    <div class="portfolio-overlay">
-                        <h3>Projektname A</h3>
-                        <span>Webdesign</span>
-                    </div>
+        <div class="scrolly-visuals">
+            
+            
+            <div class="visual-phase" id="phase-strategie"> ... </div>
+            <div class="visual-phase" id="phase-design"> ... </div>
+            <div class="visual-phase" id="phase-code"> ... </div>
+            <div class="visual-phase" id="phase-management"> ... </div>
+            
+            <div class="visual-phase" id="phase-strategie">
+                <div class="wireframe-box box1"></div>
+                <div class="wireframe-box box2"></div>
+                <div class="wireframe-box box3"></div>
+                <div class="wireframe-line line1"></div>
+            </div>
+            
+            <div class="visual-phase" id="phase-design">
+                 <div class="design-card">
+                    <div class="design-image"></div>
+                    <div class="design-text-short"></div>
+                    <div class="design-text-long"></div>
+                    <div class="design-button"></div>
                 </div>
-                <div class="portfolio-item wide">
-                    <img src="https://via.placeholder.com/800x400" alt="Projekt 2">
-                    <div class="portfolio-overlay">
-                        <h3>Projektname B</h3>
-                        <span>E-Commerce</span>
-                    </div>
-                </div>
-                <div class="portfolio-item">
-                    <img src="https://via.placeholder.com/600x400" alt="Projekt 3">
-                    <div class="portfolio-overlay">
-                        <h3>Projektname C</h3>
-                        <span>Branding & Web</span>
-                    </div>
+                <div class="design-sidebar">
+                    <div class="design-menu-item"></div>
+                    <div class="design-menu-item active"></div>
+                    <div class="design-menu-item"></div>
                 </div>
             </div>
-            <div class="text-center">
-                 <a href="/portfolio" class="secondary-button">Mehr Projekte ansehen</a>
+            
+            <div class="visual-phase" id="phase-code">
+                 <pre><code><span class="code-tag">&lt;div</span> <span class="code-attr">class=</span><span class="code-string">"card"</span><span class="code-tag">&gt;</span>
+  <span class="code-tag">&lt;h1&gt;</span>Wake<span class="code-tag">&lt;/h1&gt;</span>
+<span class="code-tag">&lt;/div&gt;</span></code></pre>
             </div>
-        </div>
-    </section>
 
-    <section class="client-reel">
-        <div class="scroller">
-            <div class="scroller-inner">
-                <span>Wake</span>
-                <span>Design</span>
-                <span>Innovate</span>
-                <span>Develop</span>
-                <span>Manage</span>
-                <span>Create</span>
-                <span>Inspire</span>
-                <span>Wake</span>
-                <span>Design</span>
-                <span>Innovate</span>
-                <span>Develop</span>
-                <span>Manage</span>
-                <span>Create</span>
-                <span>Inspire</span>
+            <div class="visual-phase" id="phase-management">
+                <div class="chart-bar bar1"></div>
+                <div class="chart-bar bar2"></div>
+                <div class="chart-bar bar3"></div>
+                <div class="chart-line"></div>
             </div>
-        </div>
-    </section>
 
-    <section class="testimonials">
-        <div class="container">
-            <blockquote>
-                "Die Zusammenarbeit mit Wake hat unsere Erwartungen übertroffen. Kreativ, professionell und absolut zuverlässig."
-                <footer>— Max Mustermann, CEO bei Beispiel GmbH</footer>
-            </blockquote>
         </div>
-    </section>
 
-    <section id="contact" class="final-cta">
+    </main>
+    <section id="contact" class="contact-section">
         <div class="container">
             <h2>Bereit, Ihre Vision zu verwirklichen?</h2>
-            <p>Lassen Sie uns darüber sprechen, wie wir Ihr digitales Potenzial wecken können.</p>
-            <a href="#" class="cta-button">Kontakt aufnehmen</a>
+            <p class="contact-intro">Füllen Sie das Formular aus oder schreiben Sie uns direkt. Wir freuen uns darauf, von Ihnen zu hören.</p>
+
+            <form id="contact-form" class="contact-form" action="https://formspree.io/f/movknpgr" method="POST">
+                <div class="form-group">
+                    <label for="name">Ihr Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Ihre E-Mail</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Ihre Nachricht</label>
+                    <textarea id="message" name="message" rows="6" required></textarea>
+                </div>
+                <div class="form-status">
+                    <div id="form-success" class="status-message success">Vielen Dank! Ihre Nachricht wurde gesendet.</div>
+                    <div id="form-error" class="status-message error">Ups! Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.</div>
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="privacy-consent" name="privacy-consent" required>
+                    <label for="privacy-consent">
+                        Ich habe die <a href="/datenschutz" target="_blank">Datenschutzerklärung</a> gelesen und stimme zu, dass meine Angaben zur Beantwortung meiner Anfrage erhoben und verarbeitet werden.
+                    </label>
+                </div>
+                
+                <button type="submit" class="cta-button">Nachricht senden</button>
+            </form>        
         </div>
     </section>
 
     <footer class="main-footer">
         <div class="container">
             <p>&copy; 2025 Wake | Alle Rechte vorbehalten.</p>
-            <div class="social-links">
-                <a href="#">LinkedIn</a>
-                <a href="#">Behance</a>
-                <a href="#">Impressum</a>
-            </div>
         </div>
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
