@@ -1,61 +1,122 @@
-// Warten, bis das gesamte HTML-Dokument geladen ist
-document.addEventListener('DOMContentLoaded', function() {
+// --- FINALE VERSION: Interaktives Scroll-Band mit dynamischer Richtung ---
 
-    // --- Beispiel 1: Sanftes Einblenden von Elementen beim Scrollen ---
-    
-    // Eine Funktion, die prüft, ob ein Element im sichtbaren Bereich ist
-    const isElementInViewport = (el) => {
-        const rect = el.getBoundingClientRect();
-        return (
-            rect.top >= 0 &&
-            rect.left >= 0 &&
-            rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
-            rect.right <= (window.innerWidth || document.documentElement.clientWidth)
-        );
-    };
+const initScroller = () => {
+    // 1. Elemente auswählen
+    const scroller = document.querySelector('.scroller');
+    if (!scroller) return;
 
-    // Alle Elemente auswählen, die animiert werden sollen
-    const scrollElements = document.querySelectorAll('.service-item, .portfolio-item, .testimonials blockquote');
+    const scrollerInner = scroller.querySelector('.scroller-inner');
+    const scrollerContent = Array.from(scrollerInner.children);
 
-    const handleScrollAnimation = () => {
-        scrollElements.forEach((el) => {
-            if (isElementInViewport(el)) {
-                // Hier könnte eine CSS-Klasse hinzugefügt werden, z.B. el.classList.add('visible');
-                // In der CSS-Datei würde man dann die Animation für .visible definieren.
-                // Beispiel: .service-item { opacity: 0; transform: translateY(20px); transition: 1s; }
-                //          .service-item.visible { opacity: 1; transform: translateY(0); }
-                console.log('Element ist sichtbar:', el.className);
-            }
-        });
-    };
-
-    // Event-Listener für das Scrollen hinzufügen
-    window.addEventListener('scroll', handleScrollAnimation);
-
-
-    // --- Beispiel 2: Cursor-Effekt (sehr vereinfacht) ---
-    
-    // Einen eigenen Cursor erstellen
-    const cursor = document.createElement('div');
-    cursor.classList.add('custom-cursor');
-    document.body.appendChild(cursor);
-
-    // Dem Cursor der Mausbewegung folgen lassen
-    document.addEventListener('mousemove', e => {
-        cursor.setAttribute('style', `top: ${e.pageY}px; left: ${e.pageX}px;`);
+    // 2. Inhalte für die Endlos-Schleife duplizieren
+    scrollerContent.forEach(item => {
+        const duplicatedItem = item.cloneNode(true);
+        duplicatedItem.setAttribute('aria-hidden', true);
+        scrollerInner.appendChild(duplicatedItem);
     });
 
-    // Stil für den Cursor in CSS hinzufügen:
-    // .custom-cursor { 
-    //   width: 20px; height: 20px; border: 1px solid var(--accent-color);
-    //   border-radius: 50%; position: absolute; pointer-events: none; 
-    //   transform: translate(-50%, -50%); transition: all 0.1s linear;
-    // }
+    // 3. Variablen für die Steuerung definieren
+    let isDragging = false;
+    let startX;
+    let scrollLeft;
+    let velocity = 0;
+    let animationFrameId;
 
+    // NEU: Variable, die die Scroll-Richtung speichert (-1 für links, 1 für rechts)
+    let scrollDirection = -1;
 
-    // --- Platzhalter für 3D-Integration (z.B. mit Three.js) ---
-    // Ein Entwickler würde hier den Code für die 3D-Szene einfügen,
-    // die Kamera, das Licht und das 3D-Modell laden und animieren.
-    // Dies ist ein sehr komplexer Schritt, der eine spezialisierte Bibliothek erfordert.
+    // Physik-Konstanten für das Momentum
+    const friction = 0.95;
+    const velocityThreshold = 0.5;
 
-});
+    let lastMouseX;
+
+    // 4. Funktion für das Momentum nach dem Loslassen
+    function startMomentum() {
+        cancelAnimationFrame(animationFrameId);
+        function momentumLoop() {
+            scroller.scrollLeft -= velocity;
+            velocity *= friction;
+
+            // Sorgt für den nahtlosen Übergang der Endlos-Schleife
+            if (scroller.scrollLeft >= scrollerInner.scrollWidth / 2) {
+                scroller.scrollLeft = 0;
+            }
+            if (scroller.scrollLeft <= 0) {
+                scroller.scrollLeft = scrollerInner.scrollWidth / 2;
+            }
+            
+            if (Math.abs(velocity) > velocityThreshold) {
+                animationFrameId = requestAnimationFrame(momentumLoop);
+            }
+        }
+        momentumLoop();
+    }
+    
+    // 5. GEÄNDERT: Automatische Scroll-Funktion liest jetzt die Richtung aus
+    function autoScroll() {
+       // Bewegt sich basierend auf der gespeicherten Richtung
+       scroller.scrollLeft += 0.5 * scrollDirection;
+
+       // Passt die Endlos-Logik an die aktuelle Richtung an
+       if (scrollDirection === -1 && scroller.scrollLeft <= 0) {
+           scroller.scrollLeft = scrollerInner.scrollWidth / 2;
+       } else if (scrollDirection === 1 && scroller.scrollLeft >= scrollerInner.scrollWidth / 2) {
+           scroller.scrollLeft = 0;
+       }
+       animationFrameId = requestAnimationFrame(autoScroll);
+    }
+
+    // 6. Event-Listener für die Maus-Interaktionen
+
+    scroller.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        scroller.classList.add('active');
+        startX = e.pageX - scroller.offsetLeft;
+        scrollLeft = scroller.scrollLeft;
+        cancelAnimationFrame(animationFrameId);
+        lastMouseX = e.pageX;
+        velocity = 0;
+    });
+
+    window.addEventListener('mouseup', () => {
+        if (!isDragging) return;
+        isDragging = false;
+        scroller.classList.remove('active');
+
+        // NEU: Speichert die letzte Drag-Richtung basierend auf der Wurf-Geschwindigkeit
+        // Eine kleine Toleranz, um bei einem Klick ohne Drag die Richtung nicht zu ändern
+        if (velocity > velocityThreshold) {
+            scrollDirection = -1; // Nach rechts geworfen -> weiter nach rechts scrollen
+        } else if (velocity < -velocityThreshold) {
+            scrollDirection = 1; // Nach links geworfen -> weiter nach links scrollen
+        }
+
+        startMomentum();
+    });
+
+    scroller.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        e.preventDefault();
+        const x = e.pageX - scroller.offsetLeft;
+        const walk = (x - startX);
+        scroller.scrollLeft = scrollLeft - walk;
+        velocity = e.pageX - lastMouseX;
+        lastMouseX = e.pageX;
+    });
+
+    scroller.addEventListener('mouseenter', () => {
+        cancelAnimationFrame(animationFrameId);
+    });
+    
+    scroller.addEventListener('mouseleave', () => {
+        if (!isDragging) {
+             autoScroll();
+        }
+    });
+
+    // 7. Die automatische Animation initial starten
+    autoScroll();
+};
+
+document.addEventListener('DOMContentLoaded', initScroller);

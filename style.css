@@ -337,11 +337,21 @@ section {
 }
 
 .scroller-inner {
-    display: flex; /* Ordnet die Elemente nebeneinander an */
-    gap: 2rem; /* Abstand zwischen den Elementen */
-    
-    /* Die Animation anwenden */
-    animation: scrollLeftToRight 30s linear infinite;
+    display: flex;
+    gap: 2rem;
+    /* Die Animation wird jetzt von JavaScript gesteuert */
+}
+
+.scroller.active {
+    cursor: grabbing; /* Zeigt eine "Greif"-Hand beim Ziehen */
+}
+
+.scroller-inner span {
+    /* Verhindert, dass man die Logos beim Ziehen versehentlich markiert */
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
 }
 
 /* Die Keyframes für die unendliche Scroll-Animation */
