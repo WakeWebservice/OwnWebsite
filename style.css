@@ -1,0 +1,371 @@
+/* Grundlegende Stile und neue fröhliche Farbvariablen */
+:root {
+    /* Neue Farbpalette */
+    --color-orange: #ff8c42;
+    --color-pink: #ff3f80;
+    --color-purple: #a450e8;
+    --color-turquoise: #38d6c8;
+    
+    /* Text- und Hintergrundfarben */
+    --text-color: #2c2c2c; /* Dunkler Text für Lesbarkeit */
+    --background-section: rgba(255, 255, 255, 0.85); /* Leicht transparenter weißer Hintergrund für Sektionen */
+    --font-headline: 'Inter', sans-serif; /* HIER ÄNDERN */
+    --font-body: 'Lora', serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--text-color);
+    line-height: 1.6;
+    /* Animierter Farbverlauf als Hintergrund */
+    background: linear-gradient(-45deg, var(--color-orange), var(--color-pink), var(--color-turquoise), var(--color-purple));
+    background-size: 400% 400%;
+    animation: gradientAnimation 15s ease infinite;
+}
+
+/* Keyframes für die Hintergrundanimation */
+@keyframes gradientAnimation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* Header & Navigation */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem;
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+}
+
+.logo {
+    font-family: var(--font-headline);
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: #fff; /* Weißes Logo für Kontrast zum bunten Hintergrund */
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+}
+
+.main-nav li {
+    margin-left: 2rem;
+}
+
+.main-nav a {
+    color: #fff; /* Weiße Links */
+    text-decoration: none;
+    transition: color 0.3s ease;
+    font-weight: bold;
+    font-family: var(--font-headline);
+}
+
+.main-nav a:hover {
+    text-decoration: underline;
+}
+
+.nav-cta {
+    background-color: rgba(255, 255, 255, 0.2);
+    border: 1px solid #fff;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+}
+
+.nav-cta:hover {
+    background-color: rgba(255, 255, 255, 0.9);
+    color: var(--color-pink);
+    text-decoration: none;
+}
+
+/* Hero Sektion */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 2rem;
+    color: #fff; /* Weißer Text für die Hero Section */
+}
+
+.hero-headline {
+    font-family: var(--font-headline);
+    font-size: 4.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+}
+
+.hero-subheadline {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto 2rem auto;
+    font-family: var(--font-headline);
+}
+
+.cta-button {
+    background: linear-gradient(45deg, var(--color-pink), var(--color-orange));
+    color: #fff;
+    padding: 1rem 2.5rem;
+    text-decoration: none;
+    border: none;
+    border-radius: 30px;
+    font-weight: 700;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0px 4px 15px rgba(0,0,0,0.2);
+    font-family: var(--font-headline);
+}
+
+.cta-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0px 8px 25px rgba(0,0,0,0.3);
+}
+
+/* Sektionen Allgemein */
+section {
+    padding: 6rem 0;
+}
+
+/* Service Vorschau mit hellem Hintergrund */
+.services-preview {
+    background-color: var(--background-section);
+    border-radius: 20px;
+    margin: 0 2rem; /* Abstand zum Rand */
+}
+
+.services-preview .container {
+    display: flex;
+    justify-content: space-between;
+    text-align: center;
+    gap: 2rem;
+}
+
+.service-item h3 {
+    font-family: var(--font-headline);
+    margin: 1rem 0;
+    color: var(--color-purple); /* Lila Überschriften */
+}
+
+/* Portfolio Vorschau */
+.portfolio-preview h2 {
+    text-align: center;
+    font-family: var(--font-headline);
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    color: #fff; /* Weiße Überschrift */
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+
+.portfolio-item {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    border-radius: 10px;
+}
+
+.portfolio-item.wide {
+    grid-column: span 2;
+}
+
+.portfolio-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.portfolio-item:hover img {
+    transform: scale(1.05);
+}
+
+.portfolio-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+    padding: 2rem;
+    color: #fff;
+}
+
+.text-center {
+    text-align: center;
+    margin-top: 3rem;
+}
+
+.secondary-button {
+    color: #fff;
+    text-decoration: none;
+    background-color: transparent;
+    border: 2px solid #fff;
+    padding: 0.8rem 1.8rem;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+}
+.secondary-button:hover {
+    background-color: #fff;
+    color: var(--color-pink);
+}
+
+/* --- NEU mit Glaseffekt & Spiegelung --- */
+.testimonials blockquote {
+    /* WICHTIG: Diese beiden Eigenschaften sind neu und notwendig, 
+       damit die Spiegelung (das ::before Element) funktioniert. */
+    position: relative; /* Macht den Kasten zum Bezugspunkt für die Spiegelung */
+    overflow: hidden;   /* Stellt sicher, dass die Spiegelung nicht über die runden Ecken hinausragt */
+
+    /* Ab hier ist der Code wie im letzten Schritt */
+    background: rgba(255, 255, 255, 0.25);
+    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--text-color);
+    border-radius: 20px;
+    padding: 3rem;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+    max-width: 800px;
+    margin: 0 auto;
+    border-left: none;
+    font-size: 1.6rem;
+    text-align: center;
+    font-style: italic;
+    
+    /* Wir fügen einen z-index hinzu, damit der Text über der Spiegelung bleibt */
+    z-index: 1; 
+}
+
+/* Die neue Spiegelungs-Ebene */
+.testimonials blockquote::before {
+    content: ''; /* Erforderlich für jedes Pseudo-Element */
+    position: absolute; /* Positioniert die Spiegelung innerhalb des Kastens */
+    
+    /* Die Position und Form der Spiegelung */
+    top: 0;
+    left: 0;
+    width: 75%; /* Die Spiegelung soll nicht den ganzen Kasten einnehmen */
+    height: 100%;
+    
+    /* Der eigentliche Lichteffekt: ein weicher, kreisförmiger Verlauf */
+    background: radial-gradient(
+        circle at 0% 0%, 
+        rgba(255, 255, 255, 0.3) 0%, /* Startet hell in der Ecke oben links */
+        rgba(255, 255, 255, 0) 50%  /* Faded nach 50% der Strecke aus */
+    );
+    
+    /* Legt die Spiegelung hinter den Text (der auf z-index: 1 ist) */
+    z-index: -1;
+}
+
+/* Die Fußzeile bleibt unverändert */
+.testimonials footer {
+    font-size: 1rem;
+    margin-top: 1.5rem;
+    font-weight: bold;
+    font-style: normal;
+    color: var(--color-purple);
+}
+
+/* Final CTA */
+.final-cta {
+    text-align: center;
+    color: #fff;
+}
+
+.final-cta h2 {
+    font-family: var(--font-headline);
+    font-size: 3rem;
+}
+
+.final-cta p {
+    margin-bottom: 2rem;
+}
+
+/* Footer */
+.main-footer {
+    padding: 2rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+}
+.main-footer .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.social-links a {
+    color: #fff;
+    text-decoration: none;
+    margin-left: 1rem;
+}
+
+/* --- NEU: Endlos scrollendes Empfehlungs-Band --- */
+
+.client-reel {
+    padding: 2rem 0; /* Etwas Abstand oben und unten */
+}
+
+.scroller {
+    max-width: 1200px;
+    margin: auto;
+    overflow: hidden; /* Versteckt alles, was aus dem sichtbaren Bereich läuft */
+    
+    /* Ein "Fade-Out"-Effekt an den Rändern für sanftes Ein- und Ausblenden */
+    -webkit-mask: linear-gradient(90deg, transparent, white 20%, white 80%, transparent);
+    mask: linear-gradient(90deg, transparent, white 20%, white 80%, transparent);
+}
+
+.scroller-inner {
+    display: flex; /* Ordnet die Elemente nebeneinander an */
+    gap: 2rem; /* Abstand zwischen den Elementen */
+    
+    /* Die Animation anwenden */
+    animation: scrollLeftToRight 30s linear infinite;
+}
+
+/* Die Keyframes für die unendliche Scroll-Animation */
+@keyframes scrollLeftToRight {
+    0% {
+        transform: translateX(-50%); /* Startet am Anfang der zweiten, duplizierten Liste */
+    }
+    100% {
+        transform: translateX(0%); /* Endet am Anfang der ersten Liste */
+    }
+}
+
+/* Styling für die einzelnen Empfehlungen */
+.scroller-inner span {
+    color: #fff;
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 1rem 2rem;
+    border-radius: 10px;
+    font-family: var(--font-headline);
+    font-weight: 700;
+    white-space: nowrap; /* Verhindert, dass der Text umbricht */
+}
+
+/* Optional: Animation pausieren, wenn man mit der Maus darüber fährt */
+.scroller:hover .scroller-inner {
+    animation-play-state: paused;
+}
